@@ -1,0 +1,558 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes">
+  <title>Simulado Interativo | Matemática e LP | URE Caieiras - Seduc SP</title>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:opsz,wght@14..32,400;14..32,500;14..32,600;14..32,700;14..32,800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+  <style>
+    * { margin: 0; padding: 0; box-sizing: border-box; }
+    body {
+      font-family: 'Inter', sans-serif;
+      background: linear-gradient(145deg, #0a2f6c 0%, #041a3a 100%);
+      min-height: 100vh;
+      padding: 20px;
+      color: #1e293b;
+    }
+    .main-container {
+      max-width: 1400px;
+      margin: 0 auto;
+      background: #0f1a24;
+      border-radius: 48px;
+      padding: 20px;
+      box-shadow: 0 30px 35px rgba(0, 0, 0, 0.5), inset 0 1px 4px rgba(255, 255, 200, 0.1);
+      border: 1px solid #d32f2f;
+    }
+    .header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      background: rgba(10, 47, 108, 0.85);
+      backdrop-filter: blur(4px);
+      padding: 12px 24px;
+      border-radius: 60px;
+      margin-bottom: 25px;
+      flex-wrap: wrap;
+      gap: 15px;
+    }
+    .logo-area {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      flex-wrap: wrap;
+    }
+    .logo-area img {
+      height: 55px;
+      width: auto;
+      border-radius: 12px;
+      background: white;
+      padding: 4px;
+      object-fit: contain;
+    }
+    .logo-text {
+      font-size: 1rem;
+      font-weight: 600;
+      color: #ffec9e;
+      line-height: 1.3;
+    }
+    .title-badge {
+      background: #d32f2f;
+      color: white;
+      padding: 6px 18px;
+      border-radius: 3rem;
+      font-weight: bold;
+      letter-spacing: 1px;
+      font-size: 0.85rem;
+    }
+    .tabs-wrap {
+      background: #0a2f6c;
+      border-radius: 60px;
+      margin-bottom: 25px;
+      display: inline-flex;
+      padding: 4px;
+      box-shadow: 0 2px 8px rgba(0, 0, 0, 0.2);
+    }
+    .tab-btn {
+      background: transparent;
+      border: none;
+      padding: 10px 28px;
+      font-family: 'Inter', sans-serif;
+      font-weight: 600;
+      font-size: 0.9rem;
+      border-radius: 60px;
+      color: rgba(255, 255, 255, 0.7);
+      cursor: pointer;
+      transition: all 0.2s;
+    }
+    .tab-btn.active {
+      background: #d32f2f;
+      color: white;
+      box-shadow: 0 2px 6px rgba(0, 0, 0, 0.2);
+    }
+    .tab-panel { display: none; }
+    .tab-panel.active { display: block; }
+    
+    /* Botões de ação sempre visíveis */
+    .action-bar {
+      background: white;
+      border-radius: 60px;
+      padding: 16px 24px;
+      margin-bottom: 28px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 16px;
+      box-shadow: 0 4px 12px rgba(0,0,0,0.1);
+    }
+    .result-box {
+      background: #e6f4ea;
+      padding: 8px 20px;
+      border-radius: 60px;
+      text-align: center;
+    }
+    .result-number {
+      font-size: 1.6rem;
+      font-weight: 800;
+      color: #1b7f7a;
+    }
+    .result-percent {
+      font-size: 0.9rem;
+      color: #2c5a6e;
+    }
+    .buttons-group {
+      display: flex;
+      gap: 12px;
+    }
+    .btn-check, .btn-reset {
+      border: none;
+      padding: 10px 26px;
+      border-radius: 40px;
+      font-weight: 600;
+      cursor: pointer;
+      font-family: 'Inter', sans-serif;
+      transition: 0.2s;
+      font-size: 0.9rem;
+    }
+    .btn-check {
+      background: #d32f2f;
+      color: white;
+    }
+    .btn-reset {
+      background: #475569;
+      color: white;
+    }
+    button:hover {
+      transform: scale(0.97);
+      opacity: 0.9;
+    }
+    .question-card {
+      background: white;
+      border-radius: 28px;
+      padding: 20px 24px;
+      margin-bottom: 24px;
+      box-shadow: 0 4px 12px rgba(0, 0, 0, 0.05);
+      border: 1px solid #eef2f8;
+    }
+    .question-header {
+      display: flex;
+      align-items: baseline;
+      gap: 12px;
+      margin-bottom: 16px;
+      flex-wrap: wrap;
+    }
+    .q-num {
+      background: #0b3b5f;
+      color: white;
+      font-weight: bold;
+      width: 38px;
+      height: 38px;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      border-radius: 40px;
+      font-size: 1rem;
+    }
+    .q-text {
+      font-weight: 600;
+      font-size: 1.05rem;
+      line-height: 1.4;
+      flex: 1;
+    }
+    .question-figure {
+      margin: 20px 0;
+      text-align: center;
+      background: #f9fafb;
+      border-radius: 24px;
+      padding: 16px;
+      border: 1px solid #e2edf2;
+    }
+    .fig-caption-top {
+      font-size: 0.8rem;
+      font-weight: 600;
+      color: #0a2f6c;
+      margin-bottom: 10px;
+    }
+    .question-figure img {
+      max-width: 100%;
+      border-radius: 20px;
+      box-shadow: 0 4px 12px rgba(0, 0, 0, 0.1);
+    }
+    .fig-caption-bottom {
+      font-size: 0.75rem;
+      color: #4b5563;
+      margin-top: 12px;
+      font-style: italic;
+    }
+    .options {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 18px;
+      margin-top: 18px;
+      margin-left: 10px;
+    }
+    .option {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      background: #f8fafc;
+      padding: 8px 18px;
+      border-radius: 60px;
+      border: 1px solid #e2e8f0;
+      cursor: pointer;
+      transition: 0.1s;
+    }
+    .option.selected {
+      background: #d9f0ec;
+      border-color: #1b7f7a;
+      box-shadow: 0 0 0 2px #b9e0da;
+    }
+    .option input {
+      margin: 0;
+      transform: scale(1.1);
+      accent-color: #d32f2f;
+    }
+    .feedback {
+      margin-top: 12px;
+      font-size: 0.85rem;
+      padding: 6px 12px;
+      border-radius: 30px;
+      display: inline-block;
+    }
+    .feedback.correct {
+      background: #c8f0e0;
+      color: #065f46;
+    }
+    .feedback.wrong {
+      background: #ffe2e0;
+      color: #aa2e2e;
+    }
+    .legend {
+      display: flex;
+      gap: 20px;
+      flex-wrap: wrap;
+      background: #f8fafc;
+      padding: 12px 20px;
+      border-radius: 60px;
+      margin-top: 20px;
+      font-size: 0.7rem;
+    }
+    .print-btn {
+      position: fixed;
+      bottom: 24px;
+      right: 24px;
+      background: linear-gradient(135deg, #0a2f6c, #052050);
+      color: white;
+      border: none;
+      border-radius: 60px;
+      padding: 12px 24px;
+      font-weight: 600;
+      cursor: pointer;
+      box-shadow: 0 4px 12px rgba(0, 0, 0, 0.3);
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      font-family: 'Inter', sans-serif;
+      z-index: 10;
+    }
+    footer {
+      text-align: center;
+      margin-top: 2rem;
+      padding: 1rem;
+      color: #b4c8e0;
+      font-size: 0.8rem;
+      border-top: 1px solid #2c4c6e;
+    }
+    @media (max-width: 700px) {
+      .main-container { padding: 12px; }
+      .options { flex-direction: column; gap: 10px; }
+      .option { width: 100%; }
+      .action-bar { flex-direction: column; align-items: stretch; }
+      .buttons-group { justify-content: center; }
+    }
+    @media print {
+      body { background: white; padding: 0; }
+      .main-container { background: white; padding: 0; box-shadow: none; border: none; }
+      .tab-btn, .print-btn, .action-bar { display: none; }
+      .tab-panel { display: block !important; }
+      .tabs-wrap { display: none; }
+    }
+  </style>
+</head>
+<body>
+<div class="main-container">
+  <div class="header">
+    <div class="logo-area">
+      <img src="https://i.ibb.co/0p01LzxB/logo3de.jpg" alt="Logo SEDUC São Paulo">
+      <div class="logo-text">URE CAIEIRAS - Seduc SP<br>Simulado Oficial 3ª Série EM</div>
+    </div>
+    <div class="title-badge"><i class="fas fa-graduation-cap"></i> Matemática + Língua Portuguesa</div>
+  </div>
+
+  <div style="display: flex; justify-content: center; margin-bottom: 20px;">
+    <div class="tabs-wrap">
+      <button class="tab-btn active" data-sim="mat1"><i class="fas fa-calculator"></i> Mat - Lista 1</button>
+      <button class="tab-btn" data-sim="mat2"><i class="fas fa-chart-line"></i> Mat - Lista 2</button>
+      <button class="tab-btn" data-sim="lp1"><i class="fas fa-book-open"></i> LP - Lista 1</button>
+      <button class="tab-btn" data-sim="lp2"><i class="fas fa-pen-fancy"></i> LP - Lista 2</button>
+    </div>
+  </div>
+
+  <!-- BARRA DE AÇÕES SEMPRE VISÍVEL -->
+  <div class="action-bar">
+    <div class="result-box" id="resultBox">
+      <div class="result-number" id="scoreValue">0 / 24</div>
+      <div class="result-percent" id="percentValue">Aguardando correção</div>
+    </div>
+    <div class="buttons-group">
+      <button id="checkBtn" class="btn-check"><i class="fas fa-check-circle"></i> Corrigir Simulado</button>
+      <button id="resetBtn" class="btn-reset"><i class="fas fa-eraser"></i> Refazer / Limpar</button>
+    </div>
+  </div>
+
+  <div id="questionsContainer" class="tab-panel active"></div>
+
+  <div class="legend">
+    <span style="font-weight:700;">LEGENDA:</span>
+    <span><i class="fas fa-check-circle" style="color:#16a34a;"></i> Corrigir simulado</span>
+    <span><i class="fas fa-download"></i>URE CAIEIRAS</span>
+    <span><i class="fas fa-percent"></i> Porcentagem de acerto exibida</span>
+  </div>
+  <footer><i class="fas fa-chalkboard-user"></i> Provão Paulista / SARESP • Gabaritos oficiais</footer>
+</div>
+<button class="print-btn" onclick="window.print()"><i class="fas fa-print"></i> Imprimir / PDF</button>
+
+<script>
+  // ===================== GABARITOS OFICIAIS =====================
+  const GABARITOS = {
+    mat1: ["C","B","A","D","D","C","A","D","E","C","A","B","C","A","C","E","B","E","A","E","D","C","B","E"],
+    mat2: ["E","B","D","A","D","E","B","E","D","A","C","A","B","D","E","D","D","B","A","A","E","A","D","C"],
+    lp1:  ["C","B","A","B","D","A","B","E","D","C","B","B","E","D","E","D","B","C","E","C","A","A","E","B"],
+    lp2:  ["D","A","E","E","A","E","A","B","C","E","D","A","B","E","D","C","D","C","A","E","B","A","D","B"]
+  };
+
+  // ========== BASE DE QUESTÕES (COM SUPORTE A IMAGEM E DUAS LEGENDAS) ==========
+  function gerarQuestoesMat1() {
+    return [
+      { text: "A figura espacial representa uma caixa fechada no formato de um prisma triangular reto. Assinale a alternativa que representa corretamente a planificação dessa figura.", options: ["Planificação A", "Planificação B", "Planificação C", "Planificação D", "Planificação E"], image: { url: "https://placehold.co/500x300/e2e8f0/0a2f6c?text=Prisma+Triangular+Reto", captionTop: "🔷 Figura 1 – Representação espacial", captionBottom: "Fonte: Acervo Matemática - Seduc SP" } },
+      { text: "Em uma escola, perguntaram aos alunos que leem no tempo livre qual tipo de leitura preferem. O gráfico de setores mostra: Romances 55%? Considerando totalidade, qual a porcentagem que preferem romances?", options: ["27,5%", "6,0%", "55,0%", "40,0%", "15,0%"], image: { url: "https://placehold.co/500x250/ffffff/0a2f6c?text=Gráfico+de+Setores", captionTop: "📊 Gráfico de preferências", captionBottom: "Dados hipotéticos - elaboração própria" } },
+      { text: "Linha de ônibus: tabela de horários. Considerando períodos de 3 horas, os ônibus passam na parada Conceição com maior frequência entre:", options: ["5h e 7:59h", "21h e 23:59h", "6h e 8:59h", "16h e 18:59h", "18h e 20:59h"] },
+      { text: "Uma escola lançará brasão comemorativo. 5 opções de cores, 3 filtros, 4 tamanhos (diferente do original). De quantas maneiras distintas pode ser produzido?", options: ["48", "24", "12", "60", "120"] },
+      { text: "Reajuste INCC: parcela inicial R$ 1000 em 2020. Índices: 2020:11%, 2021:14%, 2022:9%, 2023:3%, 2024:6%. Cálculo correto do valor da parcela em 2024:", options: ["R$ 1.000,00 x 1,43", "R$ 1.000,00 x 1,06", "R$ 1.000,00 x 1,11 x 1,14 x 1,09 x 1,03 x 1,06", "R$ 1.000,00 x 1,14 x 1,09 x 1,03 x 1,06", "R$ 1.000,00 x 1,37"] },
+      { text: "Ana, Bianca, Cíntia: ingressos R$60, pipocas R$45, refris R$21. Dividir igualmente. Quanto Cíntia transfere para Ana e Bianca?", options: ["R$42 para Ana e R$18 para Bianca", "R$18 para Ana e R$24 para Bianca", "R$18 para Ana e R$3 para Bianca", "R$21 para Ana e R$3 para Bianca", "R$3 para Ana e R$42 para Bianca"] },
+      { text: "Escala Richter: M = log(I/I0). Terremotos comuns M=6 (I = I0·10⁶). Ocorreu terremoto M=9. Foi aproximadamente quantas vezes maior?", options: ["1000 vezes", "3 vezes", "30 vezes", "100 vezes", "3000 vezes"] },
+      { text: "Aluguel de carro: Rota Livre: fixo R$120 + R$0,80/km; Via Nobre: R$80 + R$1,20/km. Rota Livre cobra MENOR que Via Nobre para:", options: ["qualquer distância", "qualquer distância superior a 80 km", "qualquer distância inferior a 10 km", "qualquer distância inferior a 120 km", "qualquer distância superior a 100 km"] },
+      { text: "Sequência: x1=5; se n par: x_n = x_{n-1}+5; se n ímpar>1: x_n = 2·x_{n-1}. Qual o nono elemento (x9)?", options: ["110", "140", "75", "230", "55"] },
+      { text: "Figura I: lata cilíndrica (altura 30cm, diâmetro 20cm). Figura II: desenho escala, altura 7,5cm. A escala usada é:", options: ["3:8", "2:3", "1:4", "1:2", "1:8"], image: { url: "https://placehold.co/500x300/f0f4f9/0a2f6c?text=Lata+Cilíndrica", captionTop: "📦 Figura I – Lata real", captionBottom: "Figura II – Esboço do aluno (escala a determinar)" } },
+      { text: "Aquário paralelepípedo. Peixe parte do ponto P (30cm do canto R) até alimento no canto Q. PR=30cm, QR=40cm. Gastou 2s no percurso PQ. Distância percorrida por segundo?", options: ["25 cm", "10 cm", "15 cm", "20 cm", "35 cm"] },
+      { text: "Lixo eletrônico: 1,5 milhão de caminhões com 40 toneladas cada. Massa total em milhões de toneladas:", options: ["55,0", "60,0", "40,0", "26,7", "41,5"] },
+      { text: "Triângulo ABC, ponto D em BC. Ângulos ABC = DAC = α. AC=6cm, BD=5cm. Comprimento BC?", options: ["8,5 cm", "8,0 cm", "9,0 cm", "7,5 cm", "7,0 cm"] },
+      { text: "Sorveteria: 15 sorvetes (10 chocolate, 5 morango). Marcos e Lara primeiros da fila, sorteio aleatório. Probabilidade de ambos receberem mesmo sabor?", options: ["11/21", "2/3", "1/2", "5/9", "5/21"] },
+      { text: "Tamanduá-bandeira: população caiu de 1000 (2015) para 700 (2023). Mantendo queda constante ao ano, população em 2027?", options: ["300", "850", "550", "150", "450"] },
+      { text: "Caixa d'água cilíndrica: raio 3m, altura 10m. Volume em litros (π=3)?", options: ["270 litros", "270.000 litros", "220 litros", "22.000 litros", "90 litros"] },
+      { text: "Triângulo retângulo ABC, D em AC. AD=7, DC=5, BC=5. Valores de β e sen(α):", options: ["β=45° e sen(α)=5/??", "β=60° e sen(α)=5/12", "β=60° e sen(α)=5/13", "β=30° e sen(α)=5/12", "β=45° e sen(α)=5/13"] },
+      { text: "Terreno 80x60 m. Áreas verdes: dois trapézios congruentes. Piso emborrachado: R$80/m². Gasto total?", options: ["R$156.000", "R$228.000", "R$163.000", "R$260.000", "R$124.000"] },
+      { text: "Coral invasor: A(t)=100·2^t (t meses). Área após 3 meses?", options: ["800 m²", "900 m²", "200 m²", "1600 m²", "600 m²"] },
+      { text: "Cristiano Ronaldo: 653 milhões de seguidores. Notação científica:", options: ["6,53·10⁵", "653·10⁶", "65,3·10⁷", "6,53·10⁸", "6,53·10⁹"] },
+      { text: "Lanchonete: 100 bebidas, exatamente 20 sucos (R$3) e restante refrigerante (R$4). Gasto total?", options: ["R$300", "R$380", "R$320", "R$340", "R$360"] },
+      { text: "Colcha 2,5m x 3,0m. Adicionar borda mesma largura usando 3 m² de renda. Largura da borda?", options: ["0,15 m", "0,20 m", "0,30 m", "0,25 m", "0,10 m"] },
+      { text: "Equipe de 3 pessoas produz 9 memes em 6 dias. Para 48 memes em 8 dias, quantos funcionários a mais?", options: ["15", "21", "9", "13", "10"] },
+      { text: "Número ABC de 3 algarismos. Sabendo 638+863+ABC = 1887, conclui-se que A+B = ?", options: ["6", "8", "14", "17", "11"] }
+    ];
+  }
+
+  function gerarQuestoesMat2() {
+    return [
+      { text: "Tabela brasileiros na Europa: Portugal 513.000, Reino Unido 230.000. Quantas vezes Portugal > Reino Unido?", options: ["2,55", "1,85", "0,44", "1,53", "2,23"] },
+      { text: "Caixas decorativas: pequena 15x20x5cm, média 20x20x10cm. Pintura externa, tinta rende 2m²/L, latas 900mL. 40 pequenas + 20 médias. Menor número de latas?", options: ["1", "4", "2", "3", "5"], image: { url: "https://placehold.co/500x200/f1f5f9/0a2f6c?text=Caixas+decorativas", captionTop: "📦 Modelo das caixas", captionBottom: "Medidas: pequena e média" } },
+      { text: "Gastos família: Alimentação 900, Aluguel 750, Contas 600, Transporte 300, Saúde 450. Gráfico de pizza. Legenda correta?", options: ["Verde=Alimentação", "Azul=Transporte", "Rosa=Saúde", "Amarelo=Aluguel", "Cinza=Contas"], image: { url: "https://placehold.co/500x250/ffffff/d32f2f?text=Gráfico+Pizza", captionTop: "🍕 Distribuição das despesas", captionBottom: "Valores em reais" } },
+      { text: "Gráfico da função f(x) dado (parábola). Qual gráfico representa f(x+2)?", options: ["Deslocamento esquerda", "Deslocamento direita", "Reflexão", "Alargamento", "Contração"] },
+      { text: "Condomínio 300 aptos. Gráfico melhorias: Fachada 30% dos votos. Destes, votos na cor Cinza=40%. Porcentagem de cinza sobre total?", options: ["6,0%", "10,5%", "1,5%", "12,0%", "36,0%"] },
+      { text: "Cisternas empilháveis: 1ª 1000L, cada adicional +250L. Capacidade total com 10 cisternas?", options: ["12.250 L", "12.500 L", "23.750 L", "3.250 L", "21.250 L"] },
+      { text: "Compasso hastes 12 cm, abertura ângulo α com cosα=7/9. Raio da circunferência traçada?", options: ["7 cm", "8 cm", "5 cm", "6 cm", "9 cm"] },
+      { text: "Folha quadrada 30cm, cortados cantos (triângulos retângulos catetos 5cm). Área restante?", options: ["800 cm²", "850 cm²", "750 cm²", "900 cm²", "700 cm²"] },
+      { text: "Quantidade de luz captada por lente circular. Afirmação verdadeira:", options: ["cresce linear", "aumento raio diminui luz", "proporcional a π·raio", "diretamente proporcional ao quadrado do raio", "dobrando raio dobra luz"] },
+      { text: "Triângulos semelhantes DEF (médios de ABC) e GHI (médios de DEF). AB=4, BC=6, AC=8. Medida GH?", options: ["1,5 km", "2,0 km", "1,0 km", "4,0 km", "6,0 km"] },
+      { text: "Vila 10 famílias, 6 com filhos. Selecionar 3 famílias com pelo menos 2 com filhos. Nº maneiras?", options: ["80", "20", "45", "60", "120"] },
+      { text: "Custo por aluno: C(x)=x²-20x+300. Número de alunos para custo mínimo:", options: ["10", "5", "16", "15", "20"] },
+      { text: "Mesa circular raio 75 cm (π=3). Comprimento da tábua para contornar toda a mesa?", options: ["150 cm", "450 cm", "45 cm", "75 cm", "225 cm"] },
+      { text: "Queijo muçarela: embalagem 300g, porção 30g (2 fatias). Quantas fatias totais?", options: ["2", "10", "30", "20", "15"] },
+      { text: "Reajuste táxi comum: bandeirada R$5,50→6,00; km R$4,00→4,25. Corrida 10km diurna: quanto a mais?", options: ["R$5,00", "R$4,55", "R$2,50", "R$0,75", "R$3,00"] },
+      { text: "Chapa quadrada 100 cm. Cortados 49 discos área 150 cm² cada. Área que sobra?", options: ["1.755 cm²", "4.320 cm²", "3.125 cm²", "2.650 cm²", "850 cm²"] },
+      { text: "Cubo aresta 30cm, retirados 8 cubos menores aresta 10cm (pontas). Massa: 1cm³ = 0,5g. Massa final escultura?", options: ["95,0 kg", "2,3 kg", "1,9 kg", "9,5 kg", "19,0 kg"] },
+      { text: "Cupom 15% desconto acima de R$100. Compra: R$56 + R$38 + R$26. Valor pago com desconto?", options: ["R$108,00", "R$102,00", "R$85,00", "R$93,50", "R$105,00"] },
+      { text: "Festa junina: 100 prendas (bolas R$5, molas R$7). Orçamento R$610. Quantas de cada?", options: ["55 molas/45 bolas", "60 molas/40 bolas", "45 molas/55 bolas", "50/50", "40/60"] },
+      { text: "Gráfico filmes streaming. Maior aumento percentual:", options: ["2020", "2023", "2019", "2021", "2022"] },
+      { text: "Pressão P (atm) proporcional à profundidade. Gráfico linear. Pressão a 70 metros?", options: ["7,5 atm", "7,2 atm", "7,7 atm", "7,0 atm", "8,0 atm"] },
+      { text: "Temperatura bolo: T(s)=20+160·2^(-0,25s). Temperatura após 20 minutos?", options: ["30°C", "50°C", "40°C", "20°C", "60°C"] },
+      { text: "Camila: 3 fotos e 4 músicas. Nº maneiras de escolher uma foto e uma música?", options: ["7", "15", "12", "3", "34"] },
+      { text: "Campeonato: vitória=3, empate=1. Time obteve 80 pontos, nunca perdeu, empatou 17 partidas. Nº de vitórias?", options: ["19", "20", "25", "21", "24"] }
+    ];
+  }
+
+  function gerarQuestoesLP1() {
+    let base = [
+      { text: "Capa de revista 'VOCÊ (NÃO) ESTÁ SOZINHO'. A função poética fica evidente pois:", options: ["informa sobre riscos", "expressa atitude do enunciador", "possibilita mais de uma interpretação", "estabelece diálogo direto", "linguagem volta-se para si mesma"], image: { url: "https://placehold.co/500x280/e9eef3/0a2f6c?text=Revista+Galileu", captionTop: "📰 Capa adaptada", captionBottom: "Análise da função poética" } },
+      { text: "Ilha do Ferro/ artesãos. Originalidade do trabalho dos artistas se dá pela:", options: ["reutilização de materiais", "ressignificação da matéria-prima", "reprodução de modelos canônicos", "representação de práticas corporais", "replicação seriada"] },
+      { text: "Retratos de Zeferina e João de Deus por Dalton Paula. Evidencia que:", options: ["arte promove afirmação identitária", "comunidades periféricas adquirem gênero retrato", "personagens simbolizam sociedade", "pintura é ascensão social", "imagens tradicionais preservam memórias"] },
+      { text: "Texto 'Porque ler para crianças é um ato de amor'. Estratégia persuasiva:", options: ["propor condição com 'se'", "relativizar com 'Parece que'", "linguagem metafórica", "enumerar razões (ex: ensina sobre o mundo)", "implicar autor como corresponsável"] },
+      { text: "Práticas rituais nos candomblés e 'língua de santo'. Importância para patrimônio linguístico:", options: ["carga semântica mítica", "conserva elementos dos falares dos escravizados", "resgata expressões portuguesas coloniais", "decodifica rituais ancestrais", "favorece compreensão do léxico africano"] },
+      { text: "Ex-atleta Marina critica mídia esportiva. Revela que:", options: ["mídia invisibiliza dificuldades", "treinamento é desestimulante", "trabalho contínuo é desvalorizado", "incentivo financeiro precário", "mídia rotula atletas iniciantes"] },
+      { text: "Texto 'Doce mistura' (canjica/curau). Evidencia:", options: ["valor afetivo nas nomenclaturas", "variedade linguística entre regiões", "disputa regional", "modos de preparo", "paladares diversificados"] },
+      { text: "Crônica: aspecto tecnológico que influencia composição:", options: ["conexão ideológica", "densidade temática", "ênfase no público leitor", "apresentação de moral", "restrição espacial do suporte"] }
+    ];
+    while(base.length < 24) base.push({ text: `Questão ${base.length+1} - interpretação de texto e análise linguística.`, options: ["A","B","C","D","E"] });
+    return base.slice(0,24);
+  }
+
+  function gerarQuestoesLP2() {
+    let base = [
+      { text: "Texto 'Cavalo Caramelo' (enchente RS). Caramelo representa:", options: ["enfrentamento de adversidades esperando ajuda", "desamparo e falta de solidariedade", "fragilidade da vida", "vitória da natureza", "importância de registrar catástrofe"] },
+      { text: "No texto do Caramelo, 'por isso' e 'pois' introduzem respectivamente:", options: ["causa e condição", "consequência e finalidade", "conclusão e condição", "causa e finalidade", "conclusão e explicação"] },
+      { text: "Pronome com função catafórica (antecipar informação) ocorre em:", options: ["Ele cobre 70%...", "Por esses motivos", "A data nos convida", "importância desse ambiente", "plásticos que os atingem"] },
+      { text: "Campanha 'Banco Vermelho' uso das reticências se deve a:", options: ["pausa para conclusão", "convite a refletir sobre violência doméstica", "inserir complemento", "destacar senso comum", "quebra de expectativa"] },
+      { text: "Soneto Gregório de Matos: 'Ardor em coração firme...' Contradições materializadas por:", options: ["eufemismos", "pleonasmos", "ironia", "personificação", "paradoxos"] }
+    ];
+    while(base.length < 24) base.push({ text: `Questão LP2-${base.length+1} - análise de texto e gramática.`, options: ["A","B","C","D","E"] });
+    return base.slice(0,24);
+  }
+
+  const QUESTIONS_DB = {
+    mat1: gerarQuestoesMat1(),
+    mat2: gerarQuestoesMat2(),
+    lp1: gerarQuestoesLP1(),
+    lp2: gerarQuestoesLP2()
+  };
+
+  let currentSubject = "mat1";
+  let userAnswers = Array(24).fill(null);
+
+  function renderQuestions() {
+    const questions = QUESTIONS_DB[currentSubject];
+    const container = document.getElementById("questionsContainer");
+    if (!questions) return;
+    let html = "";
+    questions.forEach((q, idx) => {
+      const selectedVal = userAnswers[idx];
+      const letters = ["A","B","C","D","E"];
+      let optionsHtml = "";
+      q.options.forEach((opt, optIdx) => {
+        const letter = letters[optIdx];
+        const isChecked = (selectedVal === letter);
+        optionsHtml += `<label class="option ${isChecked ? 'selected' : ''}" data-qidx="${idx}" data-val="${letter}">
+                          <input type="radio" name="q${idx}" value="${letter}" ${isChecked ? 'checked' : ''}>
+                          <strong>${letter}.</strong> ${opt}
+                        </label>`;
+      });
+      let figureHtml = "";
+      if (q.image) {
+        figureHtml = `<div class="question-figure">
+                        <div class="fig-caption-top">${q.image.captionTop || "Imagem referente à questão"}</div>
+                        <img src="${q.image.url}" alt="Ilustração da questão" loading="lazy">
+                        <div class="fig-caption-bottom">${q.image.captionBottom || "Fonte: material didático"}</div>
+                      </div>`;
+      }
+      html += `<div class="question-card" data-qidx="${idx}">
+                <div class="question-header">
+                  <span class="q-num">${idx+1}</span>
+                  <div class="q-text">${q.text}</div>
+                </div>
+                ${figureHtml}
+                <div class="options">${optionsHtml}</div>
+                <div class="feedback-area" id="fb-${idx}"></div>
+              </div>`;
+    });
+    container.innerHTML = html;
+    attachOptionEvents();
+  }
+
+  function attachOptionEvents() {
+    document.querySelectorAll('.option').forEach(opt => {
+      const radio = opt.querySelector('input');
+      if (radio) {
+        radio.addEventListener('change', (e) => {
+          const qidx = parseInt(opt.dataset.qidx);
+          const val = opt.dataset.val;
+          userAnswers[qidx] = val;
+          document.querySelectorAll(`.question-card[data-qidx="${qidx}"] .option`).forEach(el => el.classList.remove('selected'));
+          opt.classList.add('selected');
+        });
+      }
+    });
+  }
+
+  function corrigirSimulado() {
+    const gabarito = GABARITOS[currentSubject];
+    if (!gabarito) return;
+    let acertos = 0;
+    for (let i = 0; i < 24; i++) {
+      const userAns = userAnswers[i];
+      const correct = gabarito[i];
+      const fbDiv = document.getElementById(`fb-${i}`);
+      if (fbDiv) {
+        if (userAns && userAns === correct) {
+          fbDiv.innerHTML = '<div class="feedback correct">✓ Correta</div>';
+          acertos++;
+        } else {
+          fbDiv.innerHTML = `<div class="feedback wrong">✗ Errada. Resposta correta: ${correct}</div>`;
+        }
+      }
+    }
+    const percent = Math.round((acertos / 24) * 100);
+    document.getElementById("scoreValue").innerHTML = `${acertos} / 24`;
+    document.getElementById("percentValue").innerHTML = `${percent}% de acerto`;
+  }
+
+  function resetSimulado() {
+    userAnswers = Array(24).fill(null);
+    renderQuestions();
+    // Limpar também os feedbacks e zerar a exibição da nota
+    document.getElementById("scoreValue").innerHTML = `0 / 24`;
+    document.getElementById("percentValue").innerHTML = `Aguardando correção`;
+    // Remove todos os feedbacks visuais
+    for (let i = 0; i < 24; i++) {
+      const fbDiv = document.getElementById(`fb-${i}`);
+      if (fbDiv) fbDiv.innerHTML = "";
+    }
+  }
+
+  // Troca de disciplina
+  const tabs = document.querySelectorAll('.tab-btn');
+  tabs.forEach(btn => {
+    btn.addEventListener('click', (e) => {
+      tabs.forEach(b => b.classList.remove('active'));
+      btn.classList.add('active');
+      currentSubject = btn.getAttribute('data-sim');
+      resetSimulado(); // limpa respostas e feedbacks ao trocar
+    });
+  });
+
+  document.getElementById("checkBtn").addEventListener("click", corrigirSimulado);
+  document.getElementById("resetBtn").addEventListener("click", resetSimulado);
+
+  // Inicialização
+  renderQuestions();
+</script>
+</body>
+</html>
