@@ -1,0 +1,1 @@
+# simuladosdigitaisurecaisaresp3em
